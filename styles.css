@@ -445,6 +445,53 @@ details p { padding-right: 2.2rem; margin: -.3rem 0 1.55rem; }
 .portrait { width: 100%; max-width: 27rem; justify-self: end; }
 .portrait img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 4px; }
 .background .editorial-intro h2 { margin-bottom: 0; }
+.about .background { padding-bottom: clamp(2.6rem, 4.75vw, 4.5rem); }
+
+/* About Me — completed course and planned study */
+.training {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-block: clamp(2.5rem, 4.5vw, 4.5rem);
+  break-inside: avoid;
+}
+.credential {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.8rem);
+  text-decoration: none;
+}
+.credential img { width: clamp(6.5rem, 10vw, 9rem); flex: none; }
+.credential-info { display: grid; gap: .35rem; }
+.credential-name {
+  font: 400 clamp(1.45rem, 2.06vw, 1.9rem)/1.17 var(--display);
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+.credential-issuer { color: var(--body); line-height: 1.5; }
+.credential .text-link { text-decoration-line: underline; line-height: 1.45; }
+.credential:hover .text-link { color: #7b5525; text-decoration-color: currentColor; }
+.training-plan p + p {
+  max-width: 29em;
+  margin-top: .75rem;
+  font-size: clamp(1.0625rem, 1.36vw, 1.25rem);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.training-plan strong { color: var(--ink); }
+@media (max-width: 47.99rem) {
+  .training { grid-template-columns: 1fr; gap: 2.3rem; }
+  .credential img { width: clamp(5.25rem, 25vw, 7.5rem); }
+  .credential-name { font-size: clamp(1.29rem, 5.5vw, 1.65rem); }
+}
+@media (max-width: 22.99rem) {
+  .credential { flex-direction: column; align-items: flex-start; }
+  .credential img { width: 6.5rem; }
+}
 @media (min-width: 110rem) {
   .service-illustration { width: min(57%, 90rem); }
   .service-hero { display: flex; align-items: center; min-height: min(31vw, 42rem); }
